@@ -1,0 +1,37 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: istio-egressgateway
+  namespace: istio-system
+spec:
+  # The chart derives the pod label "istio: egressgateway" from the release name.
+  # Istio Gateway resources select on that label, so do not change this name.
+  releaseName: istio-egressgateway
+  interval: 5m
+  timeout: 10m
+  install:
+    remediation:
+      retries: 3
+      remediateLastFailure: true
+  upgrade:
+    remediation:
+      retries: 0
+      remediateLastFailure: false
+  targetNamespace: istio-system
+  chart:
+    spec:
+      chart: gateway
+      version: 1.28.3
+      sourceRef:
+        kind: HelmRepository
+        name: istio
+        namespace: istio-system
+  valuesFrom:
+    - kind: Secret
+      name: istio-egressgateway-values-base
+      valuesKey: values.yaml
+    - kind: Secret
+      name: istio-egressgateway-values-override
+      valuesKey: override.yaml
+      optional: true
