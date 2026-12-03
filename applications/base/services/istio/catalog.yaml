@@ -29,7 +29,7 @@ subcomponents:
     namespace: istio-system
     source:
       name: istio
-      url: https://istio-release.storage.googleapis.com/charts
+      url: https://blob.istio.io/istio-release/charts
     description: Istio base CRDs and cluster roles
     components:
       - name: istio-base
@@ -44,7 +44,7 @@ subcomponents:
       - base
     source:
       name: istio
-      url: https://istio-release.storage.googleapis.com/charts
+      url: https://blob.istio.io/istio-release/charts
     description: Istio control plane
   - name: gateway
     path: gateway
@@ -56,5 +56,5 @@ subcomponents:
       - istiod
     source:
       name: istio
-      url: https://istio-release.storage.googleapis.com/charts
+      url: https://blob.istio.io/istio-release/charts
     description: Istio ingress gateway

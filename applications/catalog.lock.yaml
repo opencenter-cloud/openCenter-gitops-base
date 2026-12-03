@@ -272,7 +272,7 @@ services:
         namespace: istio-system
         source:
           name: istio
-          url: https://istio-release.storage.googleapis.com/charts
+          url: https://blob.istio.io/istio-release/charts
         description: Istio base CRDs and cluster roles
         components:
           - name: istio-base
@@ -287,7 +287,7 @@ services:
           - base
         source:
           name: istio
-          url: https://istio-release.storage.googleapis.com/charts
+          url: https://blob.istio.io/istio-release/charts
         description: Istio control plane
       - name: gateway
         path: gateway
@@ -299,7 +299,7 @@ services:
           - istiod
         source:
           name: istio
-          url: https://istio-release.storage.googleapis.com/charts
+          url: https://blob.istio.io/istio-release/charts
         description: Istio ingress gateway
   - apiVersion: catalog.opencenter.dev/v1alpha1
     kind: ServiceEntry
@@ -788,7 +788,7 @@ services:
     name: olm
     path: applications/base/services/olm
     packaging: remoteKustomize
-    version: v0.34.0
+    version: v0.46.0
     namespace: olm
     description: Operator Lifecycle Manager
     blueprints:
